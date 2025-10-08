@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第1回 理解度テスト - 作業主任者</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">第1回 理解度テスト (全20問)</h1>
+            <a href="index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">トップへ戻る</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div id="quiz-container" class="space-y-8"></div>
+        <div class="text-center mt-10">
+            <button id="submit-btn" class="px-8 py-4 bg-green-600 text-white font-bold text-lg rounded-lg hover:bg-green-700 transition">採点する</button>
+        </div>
+        <div id="result-container" class="mt-8 p-6 bg-white rounded-lg shadow-md text-center hidden">
+            <h2 class="text-2xl font-bold">テスト結果</h2>
+            <p id="score" class="text-4xl font-bold my-4"></p>
+            <p id="feedback" class="text-lg"></p>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+             {
+                question: "作業主任者を選任する必要がある、足場の組立て、解体又は変更の作業における高さの基準として、正しいものはどれか。",
+                options: ["3m以上", "4m以上", "5m以上", "高さに関わらず必要"],
+                answer: "5m以上",
+            },
+            {
+                question: "コンクリート造の工作物の解体又は変更の作業で、作業主任者の選任が必要となる高さの基準はどれか。",
+                options: ["2m以上", "5m以上", "10m以上", "高さに関わらず必要"],
+                answer: "5m以上",
+            },
+            {
+                question: "地山の掘削作業において、作業主任者の選任が必要となる掘削面の高さの基準はどれか。",
+                options: ["1.5m以上", "2m以上", "3m以上", "5m以上"],
+                answer: "2m以上",
+            },
+            {
+                question: "土止め支保工の切りばり又は腹起しの取付け・取外し作業について、正しい記述はどれか。",
+                options: ["掘削面の高さが2m以上の場合のみ必要", "掘削面の高さが5m以上の場合のみ必要", "掘削面の高さに関わらず作業主任者の選任が必要", "作業主任者の選任は不要"],
+                answer: "掘削面の高さに関わらず作業主任者の選任が必要",
+            },
+            {
+                question: "雨水が滞留しているマンホールの内部での作業で作業主任者が必要な主な理由として、最も適切なものはどれか。",
+                options: ["感電の危険", "転落の危険", "酸素欠乏の危険", "崩落の危険"],
+                answer: "酸素欠乏の危険",
+            },
+            {
+                question: "「つり足場」の組立て、解体又は変更の作業に関する記述として、正しいものはどれか。",
+                options: ["高さ5m以上で選任が必要", "高さ10m以上で選任が必要", "高さに関わらず作業主任者の選任が必要", "作業主任者の選任は不要"],
+                answer: "高さに関わらず作業主任者の選任が必要",
+            },
+            {
+                question: "高さ5mの無線通信用鉄塔の組立て作業について、作業主任者の選任は必要か。",
+                options: ["必要である", "必要ではない"],
+                answer: "必要である",
+            },
+            {
+                question: "地下に設置された「暗きょ」内部での通信ケーブル敷設作業で、作業主任者の選任が必要な理由は何か。",
+                options: ["崩落の危険があるため", "有害なガスが発生するため", "酸素欠乏の危険があるため", "高電圧の危険があるため"],
+                answer: "酸素欠乏の危険があるため",
+            },
+            {
+                question: "作業主任者になるために必要な資格として、最も適切なものはどれか。",
+                options: ["特別教育の修了", "技能講習の修了", "安全衛生推進者の資格", "主任技術者の資格"],
+                answer: "技能講習の修了",
+            },
+            {
+                question: "「特別教育」のみで従事できる玉掛け業務のつり上げ荷重の基準はどれか。",
+                options: ["1トン未満", "1トン以上", "3トン未満", "5トン未満"],
+                answer: "1トン未満",
+            },
+            {
+                question: "「特別教育」のみで運転できる高所作業車の作業床の高さの基準はどれか。",
+                options: ["5m未満", "8m未満", "10m未満", "10m以上"],
+                answer: "10m未満",
+            },
+            {
+                question: "安全衛生推進者の選任が必要となる事業場の労働者数の規模として、正しいものはどれか。",
+                options: ["常時10人未満", "常時10人以上50人未満", "常時50人以上100人未満", "常時100人以上"],
+                answer: "常時10人以上50人未満",
+            },
+            {
+                question: "常時50人以上の労働者を使用する建設業の事業場で選任が必要な管理者として、適切なものはどれか。",
+                options: ["安全衛生推進者", "衛生管理者", "作業主任者", "店社安全衛生管理者"],
+                answer: "衛生管理者",
+            },
+            {
+                question: "安全衛生推進者を選任すべき事由が発生した日から、何日以内に選任しなければならないか。",
+                options: ["7日以内", "10日以内", "14日以内", "30日以内"],
+                answer: "14日以内",
+            },
+            {
+                question: "大学を卒業した者が店社安全衛生管理者になるために必要な、建設工事の施工における安全衛生の実務経験年数は何年以上か。",
+                options: ["1年以上", "2年以上", "3年以上", "5年以上"],
+                answer: "3年以上",
+            },
+            {
+                question: "店社安全衛生管理者の選任が必要となる建設現場の規模として、正しいものはどれか。",
+                options: ["関係請負人を含め10人以上20人未満", "関係請負人を含め20人以上50人未満", "関係請負人を含め50人以上", "関係請負人を含め100人以上"],
+                answer: "関係請負人を含め20人以上50人未満",
+            },
+            {
+                question: "建設現場における下請業者が選任する責任者は誰か。",
+                options: ["統括安全衛生責任者", "元方安全衛生管理者", "安全衛生責任者", "作業主任者"],
+                answer: "安全衛生責任者",
+            },
+            {
+                question: "安全衛生責任者の職務として、誤っているものはどれか。",
+                options: ["統括安全衛生責任者との連絡", "統括安全衛生責任者から連絡を受けた事項の関係者への連絡", "協議組織の設置及び運営", "他の請負人の安全衛生責任者との連絡及び調整"],
+                answer: "協議組織の設置及び運営",
+            },
+            {
+                question: "高さ4mのコンクリート造の工作物の解体作業において、作業主任者の選任は必要か。",
+                options: ["必要である", "必要ではない"],
+                answer: "必要ではない",
+            },
+            {
+                question: "作業主任者の主な職務でないものはどれか。",
+                options: ["作業方法の決定と労働者の指揮", "保護具の使用状況の監視", "賃金の決定と支払い", "使用する器具や工具の点検"],
+                answer: "賃金の決定と支払い",
+            },
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultContainer = document.getElementById('result-container');
+        const scoreElement = document.getElementById('score');
+        const feedbackElement = document.getElementById('feedback');
+        let userAnswers = new Array(questions.length).fill(null);
+
+        questions.forEach((q, index) => {
+            const questionElement = document.createElement('div');
+            questionElement.className = 'bg-white p-6 rounded-lg shadow-md question-block';
+            
+            let optionsHTML = '';
+            q.options.forEach((option, i) => {
+                optionsHTML += `
+                    <label class="block p-3 my-2 border-2 border-gray-300 rounded-lg hover:bg-gray-200 transition cursor-pointer">
+                        <input type="radio" name="q${index}" value="${option}" class="mr-3">
+                        ${option}
+                    </label>`;
+            });
+
+            questionElement.innerHTML = `
+                <div class="flex items-start mb-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">${index + 1}</div>
+                    <p class="ml-4 font-semibold text-lg text-gray-800">${q.question}</p>
+                </div>
+                <div class="options-container">${optionsHTML}</div>
+                <div class="feedback mt-2 text-sm"></div>
+            `;
+            quizContainer.appendChild(questionElement);
+        });
+
+        submitBtn.addEventListener('click', () => {
+            let score = 0;
+            const questionBlocks = document.querySelectorAll('.question-block');
+
+            questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                const block = questionBlocks[index];
+                const feedbackDiv = block.querySelector('.feedback');
+                const labels = block.querySelectorAll('label');
+
+                labels.forEach(label => {
+                    const input = label.querySelector('input');
+                    if (input.value === q.answer) {
+                        label.classList.add('bg-green-200', 'border-green-500');
+                    }
+                    input.disabled = true;
+                });
+                
+                if (selectedOption) {
+                    if (selectedOption.value === q.answer) {
+                        score++;
+                    } else {
+                        const selectedLabel = selectedOption.parentElement;
+                        selectedLabel.classList.add('bg-red-200', 'border-red-500');
+                    }
+                }
+            });
+
+            scoreElement.textContent = `${score} / ${questions.length} 点`;
+            let feedbackText = '';
+            if (score === questions.length) {
+                feedbackText = '素晴らしい！全問正解です！';
+                scoreElement.classList.add('text-green-600');
+            } else if (score >= questions.length * 0.8) {
+                feedbackText = '優秀です！あともう一息！';
+                scoreElement.classList.add('text-blue-600');
+            } else if (score >= questions.length * 0.6) {
+                feedbackText = '合格ラインです。間違えた問題を見直しましょう。';
+                scoreElement.classList.add('text-yellow-600');
+            } else {
+                feedbackText = '残念！もう一度練習問題で復習してみましょう。';
+                scoreElement.classList.add('text-red-600');
+            }
+            feedbackElement.textContent = feedbackText;
+            resultContainer.classList.remove('hidden');
+            submitBtn.style.display = 'none';
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+    </script>
+
+</body>
+</html>

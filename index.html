@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>労働安全衛生法令 作業主任者 学習ページ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .main-container {
+            background-color: #f0f4f8;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-title {
+            color: #1e3a8a;
+        }
+        .card-description {
+            color: #475569;
+        }
+        .btn-link {
+            background-color: #2563eb;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .btn-link:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+</head>
+<body class="main-container min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800">労働安全衛生法令</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mt-2">作業主任者 学習ページ</h2>
+            <p class="mt-4 text-lg text-gray-600">資料の内容を練習問題とテストでマスターしましょう。</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 練習問題カード -->
+            <div class="card p-8 text-center">
+                <h3 class="text-2xl font-bold card-title mb-4">練習問題</h3>
+                <p class="card-description mb-6">全30問の練習問題で、基礎知識をしっかりと定着させましょう。何度でも挑戦できます。</p>
+                <a href="練習問題.html" class="btn-link">挑戦する</a>
+            </div>
+
+            <!-- 第1回テストカード -->
+            <div class="card p-8 text-center">
+                <h3 class="text-2xl font-bold card-title mb-4">第1回 理解度テスト</h3>
+                <p class="card-description mb-6">全20問のテストで現在の理解度を測定します。まずはここから始めましょう。</p>
+                <a href="第1回テスト.html" class="btn-link">挑戦する</a>
+            </div>
+
+            <!-- 第2回テストカード -->
+            <div class="card p-8 text-center">
+                <h3 class="text-2xl font-bold card-title mb-4">第2回 理解度テスト</h3>
+                <p class="card-description mb-6">応用的な内容を含む全20問のテストです。知識の総仕上げに挑戦してください。</p>
+                <a href="第2回テスト.html" class="btn-link">挑戦する</a>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12">
+            <p class="text-gray-500">ご自身のペースで学習を進めてください。</p>
+        </footer>
+    </div>
+</body>
+</html>
